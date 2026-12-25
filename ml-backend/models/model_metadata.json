@@ -1,0 +1,336 @@
+{
+  "model_name": "Random Forest Classifier",
+  "model_version": "2.0.0",
+  "trained_at": "2026-12-23T06:05:22.967298+00:00",
+  "random_state": 42,
+  "hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": 12,
+    "min_samples_split": 10,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample"
+  },
+  "dataset": {
+    "name": "Default of Credit Card Clients Dataset",
+    "source": "UCI Machine Learning Repository (ID 350)",
+    "url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+    "origin": "Taiwan credit card clients (April\u2013September 2005), monetary units in New Taiwan Dollars (NT$).",
+    "target_definition": "Default payment next month: 0 = No Default (Lower Risk), 1 = Default (Higher Risk).",
+    "raw_rows": 30000,
+    "cleaned_rows": 29944,
+    "duplicates_removed": 56,
+    "missing_values_raw": 0,
+    "dropped_columns": [
+      "ID",
+      "SEX"
+    ],
+    "class_distribution": {
+      "Lower Risk (0)": 23320,
+      "Higher Risk (1)": 6624,
+      "higher_risk_pct": 22.12
+    }
+  },
+  "features": [
+    "LIMIT_BAL",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_1",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "numeric_features": [
+    "LIMIT_BAL",
+    "AGE",
+    "PAY_1",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "categorical_features": [
+    "EDUCATION",
+    "MARRIAGE"
+  ],
+  "class_labels": {
+    "0": "Lower Risk",
+    "1": "Higher Risk"
+  },
+  "train_test_split": {
+    "train_rows": 23955,
+    "test_rows": 5989,
+    "test_size": 0.2,
+    "stratified": true
+  },
+  "cross_validation": {
+    "n_splits": 5,
+    "baseline_unweighted": {
+      "accuracy_mean": 0.8162,
+      "precision_mean": 0.6448,
+      "recall_mean": 0.3772,
+      "f1_mean": 0.4759,
+      "roc_auc_mean": 0.7678
+    },
+    "selected_balanced_tuned": {
+      "accuracy_mean": 0.7937,
+      "accuracy_std": 0.0049,
+      "precision_mean": 0.5323,
+      "recall_mean": 0.558,
+      "f1_mean": 0.5448,
+      "f1_std": 0.011,
+      "roc_auc_mean": 0.7824,
+      "roc_auc_std": 0.0066
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.7864,
+    "precision_higher_risk": 0.5165,
+    "recall_higher_risk": 0.5426,
+    "f1_higher_risk": 0.5293,
+    "precision_macro": 0.6923,
+    "recall_macro": 0.6992,
+    "f1_macro": 0.6956,
+    "roc_auc": 0.7664,
+    "confusion_matrix": {
+      "labels": [
+        "Lower Risk (0)",
+        "Higher Risk (1)"
+      ],
+      "matrix": [
+        [
+          3991,
+          673
+        ],
+        [
+          606,
+          719
+        ]
+      ],
+      "tn": 3991,
+      "fp": 673,
+      "fn": 606,
+      "tp": 719
+    }
+  },
+  "baseline_comparison_test_metrics": {
+    "accuracy": 0.8115,
+    "precision_higher_risk": 0.6354,
+    "recall_higher_risk": 0.3472,
+    "f1_higher_risk": 0.449,
+    "precision_macro": 0.7355,
+    "recall_macro": 0.6453,
+    "f1_macro": 0.6676,
+    "roc_auc": 0.7478,
+    "confusion_matrix": {
+      "labels": [
+        "Lower Risk (0)",
+        "Higher Risk (1)"
+      ],
+      "matrix": [
+        [
+          4400,
+          264
+        ],
+        [
+          865,
+          460
+        ]
+      ],
+      "tn": 4400,
+      "fp": 264,
+      "fn": 865,
+      "tp": 460
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "PAY_1",
+      "label": "Repayment Status (Month -1)",
+      "description": "Most recent monthly repayment status (-2 no consumption, -1 paid duly, 0 revolving, 1+ months delayed).",
+      "importance": 0.20656,
+      "importance_pct": 20.66
+    },
+    {
+      "feature": "PAY_2",
+      "label": "Repayment Status (Month -2)",
+      "description": "Repayment status two months prior to the prediction window.",
+      "importance": 0.09567,
+      "importance_pct": 9.57
+    },
+    {
+      "feature": "PAY_3",
+      "label": "Repayment Status (Month -3)",
+      "description": "Repayment status three months prior to the prediction window.",
+      "importance": 0.05901,
+      "importance_pct": 5.9
+    },
+    {
+      "feature": "PAY_4",
+      "label": "Repayment Status (Month -4)",
+      "description": "Repayment status four months prior to the prediction window.",
+      "importance": 0.05276,
+      "importance_pct": 5.28
+    },
+    {
+      "feature": "LIMIT_BAL",
+      "label": "Credit Limit (LIMIT_BAL)",
+      "description": "Total granted credit limit on the account (originally measured in NT dollars).",
+      "importance": 0.04902,
+      "importance_pct": 4.9
+    },
+    {
+      "feature": "BILL_AMT1",
+      "label": "Bill Statement (Month -1)",
+      "description": "Most recent monthly credit card statement balance.",
+      "importance": 0.04553,
+      "importance_pct": 4.55
+    },
+    {
+      "feature": "PAY_AMT2",
+      "label": "Payment Made (Month -2)",
+      "description": "Amount paid two months prior.",
+      "importance": 0.04545,
+      "importance_pct": 4.55
+    },
+    {
+      "feature": "PAY_AMT1",
+      "label": "Payment Made (Month -1)",
+      "description": "Amount paid toward the previous bill in the most recent month.",
+      "importance": 0.04516,
+      "importance_pct": 4.52
+    },
+    {
+      "feature": "PAY_AMT3",
+      "label": "Payment Made (Month -3)",
+      "description": "Amount paid three months prior.",
+      "importance": 0.03822,
+      "importance_pct": 3.82
+    },
+    {
+      "feature": "BILL_AMT2",
+      "label": "Bill Statement (Month -2)",
+      "description": "Statement balance two months prior.",
+      "importance": 0.03534,
+      "importance_pct": 3.53
+    },
+    {
+      "feature": "PAY_5",
+      "label": "Repayment Status (Month -5)",
+      "description": "Repayment status five months prior to the prediction window.",
+      "importance": 0.03457,
+      "importance_pct": 3.46
+    },
+    {
+      "feature": "PAY_AMT4",
+      "label": "Payment Made (Month -4)",
+      "description": "Amount paid four months prior.",
+      "importance": 0.03322,
+      "importance_pct": 3.32
+    },
+    {
+      "feature": "PAY_AMT6",
+      "label": "Payment Made (Month -6)",
+      "description": "Amount paid six months prior.",
+      "importance": 0.03278,
+      "importance_pct": 3.28
+    },
+    {
+      "feature": "BILL_AMT3",
+      "label": "Bill Statement (Month -3)",
+      "description": "Statement balance three months prior.",
+      "importance": 0.03266,
+      "importance_pct": 3.27
+    },
+    {
+      "feature": "BILL_AMT5",
+      "label": "Bill Statement (Month -5)",
+      "description": "Statement balance five months prior.",
+      "importance": 0.03114,
+      "importance_pct": 3.11
+    },
+    {
+      "feature": "PAY_AMT5",
+      "label": "Payment Made (Month -5)",
+      "description": "Amount paid five months prior.",
+      "importance": 0.03054,
+      "importance_pct": 3.05
+    },
+    {
+      "feature": "BILL_AMT4",
+      "label": "Bill Statement (Month -4)",
+      "description": "Statement balance four months prior.",
+      "importance": 0.03004,
+      "importance_pct": 3.0
+    },
+    {
+      "feature": "BILL_AMT6",
+      "label": "Bill Statement (Month -6)",
+      "description": "Statement balance six months prior.",
+      "importance": 0.02892,
+      "importance_pct": 2.89
+    },
+    {
+      "feature": "AGE",
+      "label": "Cardholder Age",
+      "description": "Age of the cardholder in years.",
+      "importance": 0.0276,
+      "importance_pct": 2.76
+    },
+    {
+      "feature": "PAY_6",
+      "label": "Repayment Status (Month -6)",
+      "description": "Repayment status six months prior to the prediction window.",
+      "importance": 0.02497,
+      "importance_pct": 2.5
+    },
+    {
+      "feature": "EDUCATION",
+      "label": "Education Level",
+      "description": "Reported education group (Graduate School, University, High School, or Other).",
+      "importance": 0.01289,
+      "importance_pct": 1.29
+    },
+    {
+      "feature": "MARRIAGE",
+      "label": "Marital Status",
+      "description": "Reported marital status category (Married, Single, or Other).",
+      "importance": 0.00794,
+      "importance_pct": 0.79
+    }
+  ],
+  "limitations": [
+    "Trained on historical 2005 Taiwan credit card client data (NT$ currency), not modern Indian/global bureau records.",
+    "Does not calculate or predict an official CIBIL, Experian, Equifax, or CRIF score.",
+    "Does not guarantee loan approval, loan rejection, or future payment behavior.",
+    "Feature importance measures association within the Random Forest splits, not causation.",
+    "The SEX feature was intentionally excluded to avoid using gender as a risk classification input."
+  ]
+}

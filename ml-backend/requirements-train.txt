@@ -1,0 +1,5 @@
+# Dependencies used only for offline model training, evaluation, and testing
+-r requirements.txt
+matplotlib>=3.7.0
+xlrd>=2.0.1
+httpx>=0.26.0
